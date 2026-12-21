@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-mint: var(--mint);
+}
+:root { --bg:#07110f; --card:#0f1d1a; --ink:#eef3ee; --muted:#a2b5ae; --line:#233a34; --accent:#ffa94d; --mint:#6ee7b7; color-scheme:dark }
+:root[data-mode="clair"] { --bg:#f4f2eb; --card:#fffdf8; --ink:#10231f; --muted:#4c5f59; --line:#d6d2c4; --accent:#a8430f; --mint:#0b6b4a; color-scheme:light }
+
+body { background:var(--bg); color:var(--ink); font-family:var(--font-sans); overflow-x:hidden; margin:0 }
+button, a { cursor:pointer }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+
+.card { background:color-mix(in srgb, var(--card) 88%, transparent); border:1px solid var(--line); border-radius:22px }
+.label { font-family:var(--font-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent) }
+.chip { border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:14px }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:14px; font-weight:600; border:1px solid var(--line); transition:transform .2s, border-color .2s }
+.btn:hover { transform:translateY(-2px); border-color:var(--accent) }
+.btn-main { background:var(--accent); color:var(--bg); border-color:var(--accent) }
+
+.aura { position:fixed; border-radius:50%; filter:blur(90px); opacity:.18; pointer-events:none; z-index:-1; animation:drift 16s ease-in-out infinite alternate }
+@keyframes drift { to { transform:translate(70px,50px) scale(1.15) } }
+.ring { background:conic-gradient(from var(--a), var(--accent), var(--mint), transparent 55%, var(--accent)); animation:halo 6s linear infinite }
+@property --a { syntax:"<angle>"; initial-value:0deg; inherits:false }
+@keyframes halo { to { --a:360deg } }
+.marquee { display:flex; width:max-content; animation:slide 40s linear infinite }
+.marquee:hover { animation-play-state:paused }
+@keyframes slide { to { transform:translateX(-50%) } }
+.flux { stroke-dasharray:5 9; animation:flux 1.4s linear infinite }
+@keyframes flux { to { stroke-dashoffset:-28 } }
+
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important }
+}
